@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which Trailers Drew the Biggest Crowd?</title>
+<style>
+body{margin:0;background:#11131c;color:#f4f4f8;font-family:system-ui,sans-serif;text-align:center}
+h1{font-size:1.5rem;margin:16px 8px 4px}
+p{margin:4px 8px;color:#b8bccb}
+#stage{position:relative;height:65vh;min-height:420px;max-width:1000px;margin:auto;overflow:hidden}
+.b{position:absolute;left:0;top:0;border-radius:50%;border:6px solid;background:#1d2030;color:inherit;font:inherit;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;padding:4px}
+.b small{font-weight:400;font-size:.75rem}
+#info{min-height:3em}
+iframe{width:min(92vw,560px);aspect-ratio:16/9;border:0;margin-bottom:20px}
+</style>
+</head>
+<body>
+<h1>Which Trailers Drew the Biggest Crowd?</h1>
+<p>Bigger circle = more trailer views. Ring color = genre. Click a film.</p>
+<div id="stage"></div>
+<p id="info" aria-live="polite"></p>
+<iframe id="player" hidden allowfullscreen allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Film trailer"></iframe>
+<script>
+// Add new films here. "link" is the trailer's YouTube address.
+const films = [
+  {name:"Moana 2", genre:"Animation", views:23107472, opening:139800000, link:""},
+  {name:"Obsession", genre:"Horror", views:27622779, opening:17196855, link:""},
+  {name:"Dune: Part Three", genre:"Sci-fi", views:44627646, opening:78001145, link:""},
+  {name:"Backrooms", genre:"Horror", views:51209862, opening:81500000, link:""},
+  {name:"Anora", genre:"Comedy-drama", views:10753984, opening:550000, link:""}
+];
+const colors = {"Animation":"#3ec9ff","Horror":"#ff4d5e","Sci-fi":"#ffb42e","Comedy-drama":"#b57bff"};
+const stage = document.getElementById("stage");
+const info = document.getElementById("info");
+const player = document.getElementById("player");
+const top_ = Math.max(...films.map(f => f.views));
+const bubbles = films.map((f, i) => {
+  const el = document.createElement("button");
+  el.className = "b";
+  el.style.borderColor = colors[f.genre] || "#5ee08a";
+  el.innerHTML = `${f.name}<small>${(f.views/1e6).toFixed(1)}M views</small>`;
+  el.onclick = () => {
+    info.textContent = `${f.name}: ${f.genre}, opened at $${(f.opening/1e6).toFixed(2)}M`;
+    const id = (f.link.match(/(?:v=|youtu\.be\/)([\w-]{11})/) || [])[1];
+    player.hidden = !id;
+    player.src = id ? `https://www.youtube.com/embed/${id}?autoplay=1` : "";
+  };
+  stage.appendChild(el);
+  return {el, f, x:(i + .5) / films.length, y:(i % 2) * .6 + .2, vx:(i % 2 ? -1 : 1) * .5, vy:(i % 3 ? 1 : -1) * .4};
+});
+let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+stage.onmouseenter = () => stage.dataset.hover = "1";
+stage.onmouseleave = () => delete stage.dataset.hover;
+let first = true;
+function frame(){
+  const W = stage.clientWidth, H = stage.clientHeight;
+  const biggest = Math.min(220, W * .34) * Math.min(1, Math.sqrt(5 / films.length));
+  for (const b of bubbles) {
+    const d = Math.max(84, biggest * Math.sqrt(b.f.views / top_));
+    if (first) { b.x *= W - d; b.y *= H - d; }
+    if (!paused && !stage.dataset.hover) { b.x += b.vx; b.y += b.vy; }
+    if (b.x <= 0 || b.x >= W - d) b.vx = b.x <= 0 ? Math.abs(b.vx) : -Math.abs(b.vx);
+    if (b.y <= 0 || b.y >= H - d) b.vy = b.y <= 0 ? Math.abs(b.vy) : -Math.abs(b.vy);
+    b.el.style.width = b.el.style.height = d + "px";
+    b.el.style.transform = `translate(${b.x}px,${b.y}px)`;
+  }
+  first = false;
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>
