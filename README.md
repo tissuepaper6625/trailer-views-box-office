@@ -20,5 +20,6 @@ Add more films, including animated ones, and track trailer views before release.
 Views and likes: YouTube trailers, checked December 26, 2026. Opening weekends: US and Canada (The Numbers, Box Office Mojo and trade reporting).
 
 - `film_data_2.xlsx`: data, chart and findings
+- `film_data_2(Films).csv`: To make Tableau Bubble Chart (the_bubble.png)
 - `film_queries.sql`: SQL queries
-- `index.html`: More Visualization of Data
+- `index.html`: More Visualization of Data and Trailer Links: Link for interactive trailer: https://tissuepaper6625.github.io/trailer-views-box-office/
