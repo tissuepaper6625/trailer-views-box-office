@@ -21,4 +21,4 @@ Views and likes: YouTube trailers, checked December 26, 2026. Opening weekends: 
 
 - `film_data_2.xlsx`: data, chart and findings
 - `film_queries.sql`: SQL queries
-- `Trailer Views vs Opening Weekend.twb': Tableau Table of Findings
+- `Trailer Views vs Opening Weekend.twb`: Tableau Table of Findings
