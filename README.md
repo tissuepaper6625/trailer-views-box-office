@@ -2,7 +2,7 @@
 
 A small project of five films using Excel, SQL, and Tableau.
 
-![Chart](Sheet 2.svg)
+![Chart]([Sheet 2.svg])
 
 ## Finding
 In this sample of five films, those with more trailer views generally had bigger opening weekends, which may reflect greater audience interest.
