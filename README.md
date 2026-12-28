@@ -1,6 +1,6 @@
 # Do YouTube trailer views relate to opening weekends?
 
-A small study of five films using Excel and SQL.
+A small study of five films using Excel, SQL, and Tableau.
 
 ![Chart](chart.png)
 
@@ -19,5 +19,6 @@ Add more films, including animated ones, and track trailer views before release.
 ## Data and tools
 Views and likes: YouTube trailers, checked December 26, 2026. Opening weekends: US and Canada (The Numbers, Box Office Mojo and trade reporting).
 
-- `film_data.xlsx`: data, chart and findings
+- `film_data_2.xlsx`: data, chart and findings
 - `film_queries.sql`: SQL queries
+- `Trailer Views vs Opening Weekend.twb': Tableau Table of Findings
