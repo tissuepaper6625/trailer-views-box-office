@@ -2,7 +2,7 @@
 
 A small project of five films using Excel, SQL, and Tableau.
 
-![Chart](chart.png)
+![Chart](Sheet 2.svg)
 
 ## Finding
 In this sample of five films, those with more trailer views generally had bigger opening weekends, which may reflect greater audience interest.
@@ -21,4 +21,4 @@ Views and likes: YouTube trailers, checked December 26, 2026. Opening weekends: 
 
 - `film_data_2.xlsx`: data, chart and findings
 - `film_queries.sql`: SQL queries
-- `Trailer Views vs Opening Weekend.twb`: Tableau Table of Findings
+- `index.html`: More Visualization of Data
