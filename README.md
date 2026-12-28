@@ -1,6 +1,6 @@
 # Do YouTube trailer views relate to opening weekends?
 
-A small study of five films using Excel, SQL, and Tableau.
+A small project of five films using Excel, SQL, and Tableau.
 
 ![Chart](chart.png)
 
